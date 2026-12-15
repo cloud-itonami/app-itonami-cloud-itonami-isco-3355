@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3355
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.casefiledocumentationlogistics.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3355")
+  (:iri-base "https://itonami.cloud/ns/case-file-documentation-logistics#")
+
+  (class :case-file-documentation-logistics/CaseFileRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:case-file-documentation-logistics/DomainGovernedArtifact])
+    (:primary-key :case-file-documentation-logistics/caseFileId)
+    (:required [:case-file-documentation-logistics/caseFileId :case-file-documentation-logistics/caseTitle :case-file-documentation-logistics/status :case-file-documentation-logistics/assignedInspectorId :case-file-documentation-logistics/openedAt :case-file-documentation-logistics/lastUpdated :case-file-documentation-logistics/backlogPriority])
+    (:invariant "No action targeting CaseFileRecord, EvidenceLogEntry, InterviewAppointment, or ForensicSupplyOrder may encode arrest authority, search autho")
+    (:meaning "governor-enforced"))
+
+  (class :case-file-documentation-logistics/EvidenceLogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:case-file-documentation-logistics/DomainGovernedArtifact])
+    (:primary-key :case-file-documentation-logistics/evidenceEntryId)
+    (:required [:case-file-documentation-logistics/evidenceEntryId :case-file-documentation-logistics/evidenceDescription :case-file-documentation-logistics/storageLocation :case-file-documentation-logistics/chainOfCustodyStatus :case-file-documentation-logistics/loggedAt :case-file-documentation-logistics/transferCount :case-file-documentation-logistics/caseFileId])
+    (:invariant "Every EvidenceLogEntry must have a non-null loggedAt timestamp and a valid chainOfCustodyStatus. Transfer counts must be non-negative intege")
+    (:meaning "data-integrity"))
+
+  (class :case-file-documentation-logistics/InterviewAppointment
+    (:extends [:kotoba/Resource])
+    (:implements [:case-file-documentation-logistics/DomainGovernedArtifact])
+    (:primary-key :case-file-documentation-logistics/appointmentId)
+    (:required [:case-file-documentation-logistics/appointmentId :case-file-documentation-logistics/scheduledTime :case-file-documentation-logistics/interviewType :case-file-documentation-logistics/status :case-file-documentation-logistics/durationMinutes :case-file-documentation-logistics/roomAssignment :case-file-documentation-logistics/caseFileId])
+    (:invariant "AuditLedgerEntry records are immutable once written. The immutable property is always true. No update action may modify an existing audit en")
+    (:meaning "audit-ledger"))
+
+  (class :case-file-documentation-logistics/ForensicSupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:case-file-documentation-logistics/DomainGovernedArtifact])
+    (:primary-key :case-file-documentation-logistics/supplyOrderId)
+    (:required [:case-file-documentation-logistics/supplyOrderId :case-file-documentation-logistics/itemDescription :case-file-documentation-logistics/quantity :case-file-documentation-logistics/vendorId :case-file-documentation-logistics/orderedAt :case-file-documentation-logistics/estimatedDelivery :case-file-documentation-logistics/fulfilled :case-file-documentation-logistics/evidenceEntryId :case-file-documentation-logistics/appointmentId])
+    (:invariant "GovernorPolicy entries with restrictionType in {no-arrest, no-search, no-charge, no-guilt-determination} and isActive=true must block any Ac")
+    (:meaning "governor-gated"))
+
+  (class :case-file-documentation-logistics/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:case-file-documentation-logistics/DomainGovernedArtifact])
+    (:primary-key :case-file-documentation-logistics/policyId)
+    (:required [:case-file-documentation-logistics/policyId :case-file-documentation-logistics/policyName :case-file-documentation-logistics/restrictionType :case-file-documentation-logistics/isActive :case-file-documentation-logistics/enforcedAt :case-file-documentation-logistics/violationCount])
+    (:invariant "ForensicSupplyOrder.fulfilled must transition from false to true only when estimatedDelivery has passed and vendor confirmation is received.")
+    (:meaning "logistics-coordination"))
+
+  (class :case-file-documentation-logistics/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:case-file-documentation-logistics/DomainGovernedArtifact])
+    (:primary-key :case-file-documentation-logistics/ledgerEntryId)
+    (:required [:case-file-documentation-logistics/ledgerEntryId :case-file-documentation-logistics/actionType :case-file-documentation-logistics/actorId :case-file-documentation-logistics/governorDecision :case-file-documentation-logistics/recordedAt :case-file-documentation-logistics/immutable :case-file-documentation-logistics/policyId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit record capturing every actor action, governor decision, and system event for due-process integrity and accountability tracking."))
+
+  (relation :case-file-documentation-logistics/caseFileHasEvidenceLog
+    (:from :case-file-documentation-logistics/CaseFileRecord)
+    (:to :case-file-documentation-logistics/EvidenceLogEntry)
+    (:foreign-key :case-file-documentation-logistics/caseFileId))
+
+  (relation :case-file-documentation-logistics/caseFileHasInterviewAppointment
+    (:from :case-file-documentation-logistics/CaseFileRecord)
+    (:to :case-file-documentation-logistics/InterviewAppointment)
+    (:foreign-key :case-file-documentation-logistics/caseFileId))
+
+  (relation :case-file-documentation-logistics/evidenceLogRequiresSupply
+    (:from :case-file-documentation-logistics/EvidenceLogEntry)
+    (:to :case-file-documentation-logistics/ForensicSupplyOrder)
+    (:foreign-key :case-file-documentation-logistics/evidenceEntryId))
+
+  (relation :case-file-documentation-logistics/governorPolicyGovernsAudit
+    (:from :case-file-documentation-logistics/GovernorPolicy)
+    (:to :case-file-documentation-logistics/AuditLedgerEntry)
+    (:foreign-key :case-file-documentation-logistics/policyId))
+
+  (relation :case-file-documentation-logistics/interviewAppointmentRequiresSupply
+    (:from :case-file-documentation-logistics/InterviewAppointment)
+    (:to :case-file-documentation-logistics/ForensicSupplyOrder)
+    (:foreign-key :case-file-documentation-logistics/appointmentId))
+
+  (action :case-file-documentation-logistics/open-case-file
+    (:target :case-file-documentation-logistics/CaseFileRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new case file record with initial status set to open, assigns an inspector, and logs the opening event to the audit ledger. Does not make any arrest, search, or charge de"))
+
+  (action :case-file-documentation-logistics/log-evidence-entry
+    (:target :case-file-documentation-logistics/EvidenceLogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a new chain-of-custody entry to an existing case file's evidence log, recording storage location and transfer details. Validates chain-of-custody integrity before acceptance."))
+
+  (action :case-file-documentation-logistics/schedule-interview
+    (:target :case-file-documentation-logistics/InterviewAppointment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new interview appointment linked to a case file, assigning time slot, room, and duration. Does not conduct or authorize the interview itself."))
+
+  (action :case-file-documentation-logistics/place-supply-order
+    (:target :case-file-documentation-logistics/ForensicSupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a new order for forensic materials or office supplies needed for case-file documentation workflows. Routes through governor policy check before fulfillment."))
+
+  (action :case-file-documentation-logistics/enforce-governor-policy
+    (:target :case-file-documentation-logistics/GovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs a policy enforcement check against the current actor action queue, blocking any operation that would constitute arrest, search, charge, or guilt-determination authority."))
+
+  (action :case-file-documentation-logistics/record-audit-entry
+    (:target :case-file-documentation-logistics/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit record capturing the actor, action type, governor decision, and timestamp for due-process integrity and accountability."))
+
+)
