@@ -8,31 +8,19 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace openCaseFile {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assignedInspectorId: {
-      displayName: 'AssignedInspectorId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    backlogPriority: {
-      displayName: 'BacklogPriority';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
-    };
-    caseFileId: {
-      displayName: 'CaseFileId';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    caseTitle: {
-      displayName: 'CaseTitle';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -40,6 +28,12 @@ export namespace openCaseFile {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,20 +53,32 @@ export namespace openCaseFile {
       nullable: false;
       type: 'string';
     };
-    lastUpdated: {
-      displayName: 'LastUpdated';
+    mappingRelation: {
+      displayName: 'MappingRelation';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    openedAt: {
-      displayName: 'OpenedAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    status: {
-      displayName: 'Status';
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,18 +98,16 @@ export namespace openCaseFile {
   };
 
   /**
-   * Creates a new case file record with initial status set to open, assigns an inspector, and logs the opening event to the audit ledger. Does not make any arrest, search, or charge de
+   * Record a verified crosswalk edge from ISCO-3355.
    */
   export interface Params {
-    readonly assignedInspectorId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly backlogPriority?: ActionParam.PrimitiveType<'integer'> | null;
-
-    readonly caseFileId: ActionParam.PrimitiveType<'string'>;
-
-    readonly caseTitle: ActionParam.PrimitiveType<'string'>;
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -111,11 +115,15 @@ export namespace openCaseFile {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly openedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace openCaseFile {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new case file record with initial status set to open, assigns an inspector, and logs the opening event to the audit ledger. Does not make any arrest, search, or charge de
+     * Record a verified crosswalk edge from ISCO-3355.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: openCaseFile.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<openCaseFile.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a new case file record with initial status set to open, assigns an inspector, and logs the opening event to the audit ledger. Does not make any arrest, search, or charge de
+ * Record a verified crosswalk edge from ISCO-3355.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} assignedInspectorId
- * @param {ActionParam.PrimitiveType<"integer">} [backlogPriority]
- * @param {ActionParam.PrimitiveType<"string">} caseFileId
- * @param {ActionParam.PrimitiveType<"string">} caseTitle
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
- * @param {ActionParam.PrimitiveType<"timestamp">} [openedAt]
- * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface openCaseFile extends ActionDefinition<openCaseFile.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'openCaseFile';
-    description: 'Creates a new case file record with initial status set to open, assigns an inspector, and logs the opening event to the audit ledger. Does not make any arrest, search, or charge de';
-    displayName: 'Open Case File';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISCO-3355.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      CaseFileRecord: {
+      Isco3355CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: openCaseFile.ParamsDefinition;
-    rid: 'ri.action.open-case-file';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'open-case-file';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: openCaseFile.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'openCaseFile';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'open-case-file';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const openCaseFile: openCaseFile = {
-  apiName: 'openCaseFile',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'open-case-file',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

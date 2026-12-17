@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CaseFileRecord } from './CaseFileRecord.js';
-import type { ForensicSupplyOrder } from './ForensicSupplyOrder.js';
+import type { Isco3355SchemeEntry } from './Isco3355SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,52 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace InterviewAppointment {
+export namespace Isco3355Receipt {
   export type PropertyKeys =
-    | 'appointmentId'
-    | 'caseFileId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'durationMinutes'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'interviewType'
-    | 'roomAssignment'
-    | 'scheduledTime'
-    | 'status'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly parentCaseFile: $SingleLinkAccessor<CaseFileRecord>;
-    readonly supplyOrders: ForensicSupplyOrder.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3355SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AppointmentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly appointmentId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'CaseFileId'
-     */
-    readonly caseFileId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DurationMinutes'
-     */
-    readonly durationMinutes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +70,39 @@ export namespace InterviewAppointment {
     /**
      *   property status: active
      *
-     *   display name: 'InterviewType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly interviewType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoomAssignment'
+     *   display name: 'ReceiptId'
      */
-    readonly roomAssignment: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledTime'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledTime: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RootCid'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace InterviewAppointment {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<InterviewAppointment, InterviewAppointment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3355Receipt, Isco3355Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InterviewAppointment.Props = keyof InterviewAppointment.Props,
-  > = $Osdk.Instance<InterviewAppointment, OPTIONS, K>;
+    K extends keyof Isco3355Receipt.Props = keyof Isco3355Receipt.Props,
+  > = $Osdk.Instance<Isco3355Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InterviewAppointment.Props = keyof InterviewAppointment.Props,
+    K extends keyof Isco3355Receipt.Props = keyof Isco3355Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface InterviewAppointment extends $ObjectTypeDefinition {
+export interface Isco3355Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'InterviewAppointment';
-  primaryKeyApiName: 'appointmentId';
+  apiName: 'Isco3355Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: InterviewAppointment.ObjectSet;
-    props: InterviewAppointment.Props;
-    linksType: InterviewAppointment.Links;
-    strictProps: InterviewAppointment.StrictProps;
-    requiredProps: 'appointmentId';
-    apiName: 'InterviewAppointment';
-    description: 'A scheduled interview or questioning appointment linked to a case file, managing logistics and timing without conducting or authorizing the interview itself.';
-    displayName: 'Interview Appointment';
+    objectSet: Isco3355Receipt.ObjectSet;
+    props: Isco3355Receipt.Props;
+    linksType: Isco3355Receipt.Links;
+    strictProps: Isco3355Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3355Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3355.';
+    displayName: 'ISCO-3355 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,43 +160,30 @@ export interface InterviewAppointment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentCaseFile: $ObjectMetadata.Link<CaseFileRecord, false>;
-      supplyOrders: $ObjectMetadata.Link<ForensicSupplyOrder, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco3355SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'appointmentId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AppointmentId'
+       *   display name: 'CanonicalTargetId'
        */
-      appointmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CaseFileId'
-       */
-      caseFileId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DurationMinutes'
-       */
-      durationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +205,39 @@ export interface InterviewAppointment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InterviewType'
+       *   display name: 'OntologyVerificationState'
        */
-      interviewType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoomAssignment'
+       *   display name: 'ReceiptId'
        */
-      roomAssignment: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledTime'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RootCid'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface InterviewAppointment extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.InterviewAppointment';
+    rid: 'ri.Isco3355Receipt';
     status: 'ACTIVE';
-    titleProperty: 'appointmentId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const InterviewAppointment = {
+export const Isco3355Receipt = {
   type: 'object',
-  apiName: 'InterviewAppointment',
+  apiName: 'Isco3355Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'appointmentId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.InterviewAppointment',
+    rid: 'ri.Isco3355Receipt',
   },
-} satisfies InterviewAppointment & { internalDoNotUseMetadata: { rid: string } } as InterviewAppointment;
+} satisfies Isco3355Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3355Receipt;

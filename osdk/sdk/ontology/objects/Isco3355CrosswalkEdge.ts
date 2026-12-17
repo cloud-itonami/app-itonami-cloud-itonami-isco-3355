@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EvidenceLogEntry } from './EvidenceLogEntry.js';
-import type { InterviewAppointment } from './InterviewAppointment.js';
+import type { Isco3355ConceptNode } from './Isco3355ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,58 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CaseFileRecord {
+export namespace Isco3355CrosswalkEdge {
   export type PropertyKeys =
-    | 'assignedInspectorId'
-    | 'backlogPriority'
-    | 'caseFileId'
-    | 'caseTitle'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastUpdated'
-    | 'openedAt'
-    | 'status'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly evidenceLogEntries: EvidenceLogEntry.ObjectSet;
-    readonly interviewAppointments: InterviewAppointment.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3355ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedInspectorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedInspectorId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BacklogPriority'
+     *   display name: 'ConceptNodeId'
      */
-    readonly backlogPriority: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CaseFileId'
-     */
-    readonly caseFileId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'CaseTitle'
-     */
-    readonly caseTitle: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -89,21 +82,33 @@ export namespace CaseFileRecord {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'MappingRelation'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OpenedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly openedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace CaseFileRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CaseFileRecord, CaseFileRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3355CrosswalkEdge, Isco3355CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CaseFileRecord.Props = keyof CaseFileRecord.Props,
-  > = $Osdk.Instance<CaseFileRecord, OPTIONS, K>;
+    K extends keyof Isco3355CrosswalkEdge.Props = keyof Isco3355CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3355CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CaseFileRecord.Props = keyof CaseFileRecord.Props,
+    K extends keyof Isco3355CrosswalkEdge.Props = keyof Isco3355CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CaseFileRecord extends $ObjectTypeDefinition {
+export interface Isco3355CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CaseFileRecord';
-  primaryKeyApiName: 'caseFileId';
+  apiName: 'Isco3355CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CaseFileRecord.ObjectSet;
-    props: CaseFileRecord.Props;
-    linksType: CaseFileRecord.Links;
-    strictProps: CaseFileRecord.StrictProps;
-    requiredProps: 'caseFileId';
-    apiName: 'CaseFileRecord';
-    description: 'A documentation record for an active criminal investigation case, tracking status, assigned inspector, and administrative metadata. This record never encodes guilt determination or';
-    displayName: 'Case File Record';
+    objectSet: Isco3355CrosswalkEdge.ObjectSet;
+    props: Isco3355CrosswalkEdge.Props;
+    linksType: Isco3355CrosswalkEdge.Links;
+    strictProps: Isco3355CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3355CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3355 concepts to external registries.';
+    displayName: 'ISCO-3355 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,49 +160,42 @@ export interface CaseFileRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evidenceLogEntries: $ObjectMetadata.Link<EvidenceLogEntry, true>;
-      interviewAppointments: $ObjectMetadata.Link<InterviewAppointment, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco3355ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'caseFileId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedInspectorId'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedInspectorId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BacklogPriority'
+       *   display name: 'ConceptNodeId'
        */
-      backlogPriority: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CaseFileId'
-       */
-      caseFileId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CaseTitle'
-       */
-      caseTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +217,33 @@ export interface CaseFileRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'MappingRelation'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OpenedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      openedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RepositoryAnchorId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface CaseFileRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CaseFileRecord';
+    rid: 'ri.Isco3355CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'caseFileId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CaseFileRecord = {
+export const Isco3355CrosswalkEdge = {
   type: 'object',
-  apiName: 'CaseFileRecord',
+  apiName: 'Isco3355CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'caseFileId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CaseFileRecord',
+    rid: 'ri.Isco3355CrosswalkEdge',
   },
-} satisfies CaseFileRecord & { internalDoNotUseMetadata: { rid: string } } as CaseFileRecord;
+} satisfies Isco3355CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3355CrosswalkEdge;
